@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome {{ current_user.username }}!</h2>
+<h3>Your Scores</h3>
+<ul class="list-group">
+    {% for s in scores %}
+    <li class="list-group-item">{{ s.date }} - {{ s.score }} points</li>
+    {% else %}
+    <li class="list-group-item">No quiz taken yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
